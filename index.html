@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Extend Business — Guest Posting Service + Sites List</title>
+<meta name="description" content="Guest posting service aur high-authority sites ki list — dono ek hi website par. DA 30+ se DA 80+ tak real blogs par dofollow guest posts." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4EE; --surface:#FFFFFF; --surface2:#EFEBE0; --ink:#121814; --muted:#5B665E;
+  --accent:#0E6B4A; --accent-ink:#FFFFFF; --accent-soft:#E3F0E9; --gold:#C98A12; --gold-soft:#FBF0D3;
+  --line:#E2DDD0; --danger:#B42318; --shadow:0 10px 30px rgba(18,24,20,.08); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0D1310; --surface:#151E19; --surface2:#1B2820; --ink:#EDF3EE; --muted:#9DABA1;
+  --accent:#2FBF83; --accent-ink:#062015; --accent-soft:#173528; --gold:#E8B33C; --gold-soft:#2E2712;
+  --line:#26332B; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:var(--accent)}
+button,[role="button"],select,summary,input,textarea{font:inherit}
+button,select,summary{min-height:44px}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:19px;flex:none}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 22px;min-height:48px;font-size:15px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-gold{background:var(--gold);color:#1A1400}
+.btn:active{transform:translateY(1px)}
+.hero{padding:56px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--line);font-weight:800;font-size:13px;padding:7px 13px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.hero-card{background:var(--ink);color:var(--bg);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:21px;margin-bottom:6px;color:var(--bg)}
+.hero-card p{color:color-mix(in srgb,var(--bg) 72%, transparent);font-size:14.5px;margin:0 0 18px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checklist li{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15px}
+.tick{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;font-size:13px;margin-top:2px}
+.hero-card .checklist li{color:var(--bg)}
+.mini-form{display:grid;gap:10px;margin-top:20px}
+.mini-form input{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);width:100%;min-height:48px}
+section{padding:52px 0}
+.sec-head{max-width:720px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:10px}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:19px;margin:12px 0 8px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.iconbox{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:22px}
+.price-tag{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;color:var(--accent);margin-top:14px;display:block}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.toolbar input[type="search"],.toolbar select{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 14px;min-height:48px}
+.toolbar input[type="search"]{flex:1;min-width:200px}
+.note{font-size:13.5px;color:var(--muted);background:var(--gold-soft);border:1px dashed color-mix(in srgb,var(--gold) 45%, var(--line));padding:10px 14px;border-radius:12px;margin-bottom:16px}
+.sites{display:grid;gap:10px}
+.site-row{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:1.6fr .7fr .7fr .8fr .7fr auto;gap:14px;align-items:center}
+.site-row h3{font-size:16.5px}
+.site-row .dom{font-size:13px;color:var(--muted);font-weight:600}
+.metric b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:18px;line-height:1.1}
+.metric span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.niche-pill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;margin-top:5px}
+.add-btn{background:var(--surface2);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;min-height:44px;white-space:nowrap}
+.add-btn.added{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cartbar{position:sticky;bottom:14px;z-index:40;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 20px;display:none;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);margin-top:16px}
+.cartbar.show{display:flex}
+.cartbar b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px}
+.plan{position:relative}
+.plan.popular{border:2px solid var(--accent)}
+.pop-tag{position:absolute;top:-13px;left:22px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.plan .amount{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;font-weight:800;line-height:1;margin:10px 0 4px}
+.plan ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:9px}
+.plan li{display:flex;gap:9px;font-size:14.5px;font-weight:600}
+.plan li::before{content:"✓";color:var(--accent);font-weight:900}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.calc label{font-weight:800;font-size:14px;display:block;margin-bottom:8px}
+.calc select,.calc input[type="range"]{width:100%}
+.calc select{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 14px;min-height:48px;margin-bottom:18px}
+.calc-out{background:var(--accent-soft);border-radius:14px;padding:18px;text-align:center}
+.calc-out b{font-family:"Bricolage Grotesque",sans-serif;font-size:36px;display:block;line-height:1.1;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:7px}.step p{color:var(--muted);font-size:14.5px;margin:0}
+.niches{display:flex;flex-wrap:wrap;gap:9px}
+.niches span{background:var(--surface);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.blog-card{overflow:hidden;padding:0}
+.blog-art{height:150px;display:grid;place-items:center;font-size:44px}
+.blog-card .inner{padding:20px 22px 24px}
+.blog-card h3{margin:0 0 8px}
+.blog-meta{font-size:12.5px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.host-card ol{margin:14px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.host-card ol b{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:12px 0;display:flex;align-items:center}
+details p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.form{display:grid;gap:12px}
+.form input,.form select,.form textarea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);width:100%;min-height:48px}
+.form textarea{min-height:110px;resize:vertical}
+.form label{font-weight:800;font-size:13.5px}
+.form .field{display:grid;gap:6px}
+.toast{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;display:none;margin-top:12px}
+.toast.show{display:block}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
+.foot{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:14px}
+@media(max-width:900px){
+  .hero-grid,.grid2{grid-template-columns:1fr}
+  .grid3,.grid4,.steps{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .site-row{grid-template-columns:1fr 1fr}
+  .site-row .add-btn{grid-column:1/-1}
+}
+@media(max-width:540px){
+  .grid3,.grid4,.steps{grid-template-columns:1fr}
+  .nav-links{margin-left:0}
+  section{padding:40px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">✍</span> Extend&nbsp;Business</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#sites">Sites List</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How It Works</a>
+      <a href="#blog">Blog</a>
+      <a href="#hosting">Free Hosting</a>
+      <a href="#order" class="btn btn-primary" style="padding:10px 18px;min-height:44px">Order Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO : dono wali — service + sites list -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">● Guest Posting Service + Sites Marketplace — Dono Ek Jagah</span>
+      <h1>High-Authority Guest Posts jo <em>Google mein rank</em> karwayen.</h1>
+      <p class="lead">Ek taraf hamari guest posting service — content likhna, outreach aur live link, sab hum karte hain. Dusri taraf blogs ki poori list jahan se aap khud site choose karke order kar sakte hain. Dofollow backlink, natural anchor text, aur har post ki live report.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#sites">Sites List Dekho →</a>
+        <a class="btn btn-ghost" href="#pricing">Packages &amp; Rates</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>18</b><span>Sample sites list mein — apni asal sites add karein</span></div>
+        <div class="stat"><b>8</b><span>Niches cover hoti hain</span></div>
+        <div class="stat"><b>DA 33–71</b><span>Sample list ki DA range</span></div>
+        <div class="stat"><b>3</b><span>Free hosting options — guide neeche hai</span></div>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <h3>Free mein shuru karein</h3>
+      <p>Apni website ka URL dein — hum free mein 5 best guest post sites ki list aur har site ka rate bhej denge. Koi payment pehle nahi.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span> 100% manual outreach, koi PBN nahi</li>
+        <li><span class="tick">✓</span> 1,000+ words ka original article included</li>
+        <li><span class="tick">✓</span> Dofollow link + live URL report</li>
+        <li><span class="tick">✓</span> Link remove ho to free replacement</li>
+      </ul>
+      <form class="mini-form" id="leadForm">
+        <input type="url" id="leadUrl" placeholder="https://aapki-website.com" aria-label="Aapki website ka URL" required>
+        <input type="email" id="leadEmail" placeholder="Aapka email address" aria-label="Aapka email" required>
+        <button class="btn btn-gold" type="submit">Meri Free Sites List Bhejo</button>
+      </form>
+      <div class="toast" id="leadToast"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Services — jo kaam aapko chahiye</h2>
+      <p>Sirf link nahi, poora guest posting system: niche research se lekar live post ki report tak.</p>
+    </div>
+    <div class="grid4">
+      <div class="card"><div class="iconbox">📝</div><h3>Guest Posting</h3><p>Real traffic wale blogs par dofollow guest post, aapki niche ke mutabiq site selection ke saath.</p><span class="price-tag">$35 / post se shuru</span></div>
+      <div class="card"><div class="iconbox">🤝</div><h3>Blogger Outreach</h3><p>Blog owners se manual email outreach, negotiation aur follow-up — aapko sirf result milta hai.</p><span class="price-tag">Har campaign par custom rate</span></div>
+      <div class="card"><div class="iconbox">✒️</div><h3>Content Writing</h3><p>SEO-friendly 1,000–2,000 words articles jo blog owner bhi khushi se publish kare aur reader bhi parhe.</p><span class="price-tag">$15 / 1,000 words se shuru</span></div>
+      <div class="card"><div class="iconbox">🔗</div><h3>Niche Edits</h3><p>Pehle se publish aur rank ho rahe articles mein natural link insertion — tez result ke liye.</p><span class="price-tag">$45 / link se shuru</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SITES MARKETPLACE -->
+<section id="sites" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Sites List — khud choose karo, khud order karo</h2>
+      <p>Search karo, niche filter lagao, pasand ki sites cart mein dalo — total khud ban jayega. Phir ek click mein order copy karke bhej do.</p>
+    </div>
+    <div class="note">📌 Ye <b>demo / sample list</b> hai — har entry par SAMPLE ka nishan laga hai. Ye asal orderable sites nahi hain; apni asal sites ke naam, DA aur rates is list mein daal dein, phir yehi list aapki asal inventory ban jayegi.</div>
+    <div class="toolbar">
+      <input type="search" id="siteSearch" placeholder="🔍 Site ya niche search karo… jaise Tech, Health, Finance" aria-label="Sites search karein">
+      <select id="nicheFilter" aria-label="Niche filter">
+        <option value="">Sab Niches</option>
+        <option>Technology</option><option>Health</option><option>Finance</option>
+        <option>Business</option><option>Travel</option><option>Education</option>
+        <option>Home &amp; Lifestyle</option><option>Sports</option>
+      </select>
+      <select id="sortBy" aria-label="Sort karein">
+        <option value="da-desc">DA: Zyada → Kam</option>
+        <option value="da-asc">DA: Kam → Zyada</option>
+        <option value="price-asc">Price: Kam → Zyada</option>
+        <option value="price-desc">Price: Zyada → Kam</option>
+        <option value="traffic-desc">Traffic: Zyada → Kam</option>
+      </select>
+    </div>
+    <div class="sites" id="siteList"></div>
+    <p id="noResults" style="display:none;color:var(--muted);font-weight:600;padding:14px 2px">Koi site nahi mili — search ya filter badal kar dekho.</p>
+    <div class="cartbar" id="cartBar">
+      <span>🛒 <b id="cartCount">0 sites</b> selected</span>
+      <span>Total: <b id="cartTotal">$0</b></span>
+      <button class="btn btn-gold" id="copyOrderBtn" type="button">✉️ Order Email Karo</button>
+      <button class="btn btn-ghost" id="clearCartBtn" type="button" style="color:var(--bg);border-color:var(--line)">Clear</button>
+    </div>
+    <div class="toast" id="cartToast" style="max-width:640px"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pricing Packages</h2>
+      <p>Per-post rate DA par depend karta hai: DA 30+ = $35 · DA 50+ = $75 · DA 70+ = $140. Package lene par discount alag se.</p>
+    </div>
+    <div class="grid3">
+      <div class="card plan">
+        <h3>Starter</h3><div class="amount">$149</div><p>5 guest posts · nayi websites ke liye</p>
+        <ul><li>5 × DA 30+ sites</li><li>1,000 words article har post mein</li><li>Dofollow backlinks</li><li>Live URL report</li><li>Delivery: 10–14 din</li></ul>
+        <a href="#order" class="btn btn-ghost" style="width:100%">Starter Choose Karo</a>
+      </div>
+      <div class="card plan popular">
+        <span class="pop-tag">SAB SE POPULAR</span>
+        <h3>Growth</h3><div class="amount">$399</div><p>10 guest posts · ranking boost ke liye</p>
+        <ul><li>10 × DA 50+ sites</li><li>1,500 words article har post mein</li><li>Anchor text planning free</li><li>Dofollow backlinks + report</li><li>Delivery: 14–21 din</li></ul>
+        <a href="#order" class="btn btn-primary" style="width:100%">Growth Choose Karo</a>
+      </div>
+      <div class="card plan">
+        <h3>Authority</h3><div class="amount">$999</div><p>25 guest posts · competitive niches ke liye</p>
+        <ul><li>25 × DA 50–70+ sites</li><li>2,000 words premium content</li><li>Dedicated outreach manager</li><li>Monthly ranking report</li><li>Delivery: 30 din</li></ul>
+        <a href="#order" class="btn btn-ghost" style="width:100%">Authority Choose Karo</a>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px;align-items:start">
+      <div class="calc">
+        <h3 style="margin-bottom:16px">🧮 Apna Rate Khud Calculate Karo</h3>
+        <label for="calcPosts">Kitne guest posts chahiye? — <span id="calcPostsVal">5</span> posts</label>
+        <input type="range" id="calcPosts" min="1" max="50" value="5">
+        <label for="calcDA" style="margin-top:14px">Site ki DA range</label>
+        <select id="calcDA">
+          <option value="35">DA 30+ — $35 / post</option>
+          <option value="75" selected>DA 50+ — $75 / post</option>
+          <option value="140">DA 70+ — $140 / post</option>
+        </select>
+        <div class="calc-out"><span style="font-weight:700;font-size:14px">Estimated Total</span><b id="calcTotal">$375</b><span style="font-size:13px;color:var(--muted)" id="calcNote">10+ posts par 10% package discount lagta hai</span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Har order mein ye sab included hai</h3>
+        <ul class="checklist" style="margin-top:14px">
+          <li><span class="tick">✓</span> Pehle site approve karwao, phir payment</li>
+          <li><span class="tick">✓</span> Spam score check ki hui sites hi list mein</li>
+          <li><span class="tick">✓</span> Article pehle dikhaya jata hai, phir publish hota hai</li>
+          <li><span class="tick">✓</span> 12 mahine mein link remove ho to free replacement</li>
+          <li><span class="tick">✓</span> Har post ki live URL + screenshot report</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Kaam kaise hota hai — 4 steps</h2><p>Order se live link tak, har step par aapko update milta hai.</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Website &amp; Keywords Do</h3><p>Apna URL, target keywords aur niche bhejo. Form neeche hai, 2 minute lagte hain.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Sites Approve Karo</h3><p>Hum DA, traffic aur spam score ke saath sites ki list bhejte hain. Jo pasand aaye, wahi final.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Content &amp; Publish</h3><p>Article likh kar pehle aapko dikhate hain, approval ke baad blog par publish hota hai.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Live Report Lo</h3><p>Har post ka live URL, anchor text aur screenshot — poori report sheet mein milti hai.</p></div>
+    </div>
+    <h3 style="margin:30px 0 14px;font-size:20px">Niches jin mein sites available hain</h3>
+    <div class="niches">
+      <span>💻 Technology</span><span>🏥 Health &amp; Fitness</span><span>💰 Finance &amp; Crypto</span><span>📈 Business &amp; Marketing</span><span>✈️ Travel</span><span>🎓 Education</span><span>🏠 Home &amp; Lifestyle</span><span>⚽ Sports</span><span>🎮 Gaming</span><span>🍔 Food</span><span>🚗 Automotive</span><span>⚖️ Legal</span>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Blog — guest posting seekho</h2><p>Ye articles aapke clients ko bhi value dete hain aur Google se free traffic bhi late hain.</p></div>
+    <div class="grid3">
+      <article class="card blog-card"><div class="blog-art" style="background:var(--accent-soft)">🔍</div><div class="inner"><span class="blog-meta">SEO Guide · 6 min read</span><h3>Guest Post ke liye sahi site kaise choose karein?</h3><p>DA akela kaafi nahi — real traffic, spam score aur niche relevance check karne ka poora tareeqa.</p></div></article>
+      <article class="card blog-card"><div class="blog-art" style="background:var(--gold-soft)">⚓</div><div class="inner"><span class="blog-meta">Link Building · 5 min read</span><h3>Anchor text ka sahi ratio kya hona chahiye?</h3><p>Exact match zyada ho to penalty ka risk. Natural anchor mix banane ki simple strategy.</p></div></article>
+      <article class="card blog-card"><div class="blog-art" style="background:var(--surface2)">🚫</div><div class="inner"><span class="blog-meta">Mistakes · 4 min read</span><h3>5 galtiyan jo guest posting ka budget zaya karti hain</h3><p>Saste PBN links, ek hi anchor, aur bina traffic wali sites — in se bachne ka tareeqa.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- FREE HOSTING GUIDE -->
+<section id="hosting" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ye website bilkul FREE host karne ka tareeqa</h2>
+      <p>Ye ek static website hai — koi server ya database nahi chahiye. Teeno tareeqe 100% free hain, free subdomain bhi milta hai (jaise <b>aapka-naam.netlify.app</b>). Apna domain baad mein kabhi bhi laga sakte hain.</p>
+    </div>
+    <div class="grid3">
+      <div class="card host-card">
+        <div class="iconbox">🟢</div><h3>Netlify — Sab se Asaan</h3><p>Drag &amp; drop se 1 minute mein live.</p>
+        <ol><li><b>netlify.com</b> par free account banao</li><li>Is page ki file <b>index.html</b> download karo</li><li>Netlify ke <b>"Drop" area</b> mein file drag karo</li><li>Site live! Link mil jayega, naam Settings se badal sakte ho</li></ol>
+      </div>
+      <div class="card host-card">
+        <div class="iconbox">⚫</div><h3>GitHub Pages — Hamesha Free</h3><p>File safe bhi rahegi, update bhi asaan.</p>
+        <ol><li><b>github.com</b> par free account banao</li><li>Nayi repository banao, <b>index.html</b> upload karo</li><li>Settings → Pages → Branch: <b>main</b> select karo</li><li>Link tayyar: <b>username.github.io/site-naam</b></li></ol>
+      </div>
+      <div class="card host-card">
+        <div class="iconbox">▲</div><h3>Vercel — Tez aur Free</h3><p>GitHub se connect karo, har update auto-live.</p>
+        <ol><li><b>vercel.com</b> par GitHub se sign in karo</li><li><b>New Project</b> → apni repository select karo</li><li>Deploy dabao — koi setting nahi chahiye</li><li>Free <b>.vercel.app</b> link mil jayega</li></ol>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px">💡 Teeno par hosting hamesha free hai. Sirf apna khud ka domain (jaise .com) lena ho to saal ka lagbhag $10–12 lagta hai — woh bhi zaroori nahi, free subdomain se kaam shuru ho jata hai.</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:10px">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head"><h2>Aam Sawalat (FAQ)</h2></div>
+    <details><summary>Guest post live hone mein kitna time lagta hai?</summary><p>Aam tor par 7–10 din: pehle site approval, phir content likhna aur blog owner ki publishing queue. Har step par email update milta hai.</p></details>
+    <details><summary>Links dofollow hote hain ya nofollow?</summary><p>List ki tamam sites dofollow link deti hain. Agar kisi site ki policy alag ho to order se pehle bata diya jata hai — koi surprise nahi.</p></details>
+    <details><summary>Payment kab aur kaise karni hai?</summary><p>Sites approve hone ke baad hi payment. Pehle kabhi advance nahi manga jata jab tak sites final na ho jayein.</p></details>
+    <details><summary>Agar mera link baad mein remove ho jaye?</summary><p>12 mahine ke andar link remove ya site band ho to usi DA range ki dusri site par free replacement milta hai.</p></details>
+    <details><summary>Kya main apna likha hua article de sakta hoon?</summary><p>Haan, bilkul. Apna article bhej dein — hum bas blog ki guidelines ke mutabiq chhoti editing karke publish karwa denge, aur rate mein content ka hissa kam ho jayega.</p></details>
+    <details><summary>Main apni site is list mein add karwana chahta hoon — ho sakta hai?</summary><p>Haan. Neeche order form mein "Main apni site list karwana chahta hoon" likh kar bhejein. Site ka DA, traffic aur niche check karke list mein shamil kar di jayegi.</p></details>
+  </div>
+</section>
+
+<!-- ORDER / CONTACT -->
+<section id="order" style="padding-top:10px">
+  <div class="wrap">
+    <div class="grid2" style="align-items:start">
+      <div>
+        <div class="sec-head" style="margin-bottom:14px"><h2>Order / Rabta Karein — Extend Business</h2><p>Form bharo — button dabane par aapki email app khul jayegi jisme order pehle se <b>youngaura653@gmail.com</b> par bhejne ke liye tayyar hoga. Bas Send dabana hai, notification isi Gmail par aayegi.</p></div>
+        <div class="card">
+          <h3 style="margin-top:0">Rabte ki details</h3>
+          <p style="margin-top:10px">📧 Email: <a href="mailto:youngaura653@gmail.com"><b>youngaura653@gmail.com</b></a></p>
+          <p style="color:var(--muted);font-size:14px">Guest post ke tamam orders, site submit requests aur notifications isi Gmail par aati hain.</p>
+          <p>🕙 Timing: Peer – Jummah, subah 10 – sham 7 (PKT)</p>
+          <p>⚡ Jawab: aam tor par 24 ghante ke andar</p>
+          <p style="margin-top:14px"><a class="btn btn-primary" href="mailto:youngaura653@gmail.com?subject=Guest%20Post%20Order%20—%20Extend%20Business" style="width:100%">✉️ Seedha Email Karo</a></p>
+        </div>
+      </div>
+      <form class="form" id="orderForm">
+        <div class="field"><label for="fName">Aapka naam</label><input id="fName" required placeholder="Masalan: Ahmed Khan"></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required placeholder="you@email.com"></div>
+        <div class="field"><label for="fSite">Aapki website</label><input id="fSite" type="url" required placeholder="https://aapki-website.com"></div>
+        <div class="field"><label for="fPkg">Package / Service</label>
+          <select id="fPkg"><option>Growth Package — $399 (10 posts)</option><option>Starter Package — $149 (5 posts)</option><option>Authority Package — $999 (25 posts)</option><option>Sirf Sites List se order</option><option>Content Writing sirf</option><option>Main apni site list karwana chahta hoon</option></select></div>
+        <div class="field"><label for="fMsg">Message (keywords, niche, khaas baat)</label><textarea id="fMsg" placeholder="Masalan: Meri tech website hai, keywords: 'best laptops', 'vpn review'…"></textarea></div>
+        <button class="btn btn-primary" type="submit">✉️ Order Bhejo — youngaura653@gmail.com par</button>
+        <div class="toast" id="orderToast"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">Extend Business</b> — Guest Posting Service + Sites List<br>📧 <a href="mailto:youngaura653@gmail.com">youngaura653@gmail.com</a></span>
+    <span><a href="#services">Services</a> · <a href="#sites">Sites</a> · <a href="#pricing">Pricing</a> · <a href="#hosting">Free Hosting Guide</a></span>
+    <span>© 2026 Extend Business</span>
+  </div>
+</footer>
+
+<script>
+var SITES = [
+  {name:"Tech Insight Blog", dom:"techinsightblog.com", niche:"Technology", da:68, dr:61, traffic:"210K", price:110},
+  {name:"Digital Gadget Review", dom:"digitalgadgetreview.com", niche:"Technology", da:54, dr:49, traffic:"95K", price:75},
+  {name:"Software Tips Daily", dom:"softwaretipsdaily.com", niche:"Technology", da:38, dr:34, traffic:"32K", price:35},
+  {name:"Fit Life Journal", dom:"fitlifejournal.com", niche:"Health", da:62, dr:57, traffic:"150K", price:95},
+  {name:"Healthy Habits Hub", dom:"healthyhabitshub.com", niche:"Health", da:45, dr:41, traffic:"58K", price:55},
+  {name:"Wellness Path Blog", dom:"wellnesspathblog.com", niche:"Health", da:33, dr:29, traffic:"21K", price:35},
+  {name:"Money Smart Weekly", dom:"moneysmartweekly.com", niche:"Finance", da:71, dr:66, traffic:"260K", price:140},
+  {name:"Crypto & Cash Blog", dom:"cryptoandcash.com", niche:"Finance", da:52, dr:48, traffic:"88K", price:75},
+  {name:"Startup Growth Lab", dom:"startupgrowthlab.com", niche:"Business", da:66, dr:60, traffic:"175K", price:110},
+  {name:"Marketing Chalkboard", dom:"marketingchalkboard.com", niche:"Business", da:48, dr:44, traffic:"64K", price:55},
+  {name:"Small Biz Toolkit", dom:"smallbiztoolkit.com", niche:"Business", da:36, dr:31, traffic:"27K", price:35},
+  {name:"Wander Route Diary", dom:"wanderroutediary.com", niche:"Travel", da:59, dr:53, traffic:"120K", price:85},
+  {name:"Budget Trip Guide", dom:"budgetripguide.com", niche:"Travel", da:41, dr:37, traffic:"44K", price:45},
+  {name:"Study Skills Corner", dom:"studyskillscorner.com", niche:"Education", da:57, dr:50, traffic:"98K", price:75},
+  {name:"Online Course Review", dom:"onlinecoursereview.com", niche:"Education", da:39, dr:35, traffic:"36K", price:35},
+  {name:"Cozy Home Ideas", dom:"cozyhomeideas.com", niche:"Home & Lifestyle", da:51, dr:46, traffic:"79K", price:65},
+  {name:"Kitchen & Living Blog", dom:"kitchenlivingblog.com", niche:"Home & Lifestyle", da:34, dr:30, traffic:"24K", price:35},
+  {name:"Match Day Analysis", dom:"matchdayanalysis.com", niche:"Sports", da:63, dr:58, traffic:"190K", price:95}
+];
+var cart = [];
+var listEl = document.getElementById('siteList');
+function trafficNum(t){ return parseFloat(t) * (t.indexOf('K')>-1 ? 1000 : 1); }
+function renderSites(){
+  var q = document.getElementById('siteSearch').value.toLowerCase().trim();
+  var nf = document.getElementById('nicheFilter').value.replace('&amp;','&');
+  var sort = document.getElementById('sortBy').value;
+  var rows = SITES.filter(function(s){
+    var okN = !nf || s.niche === nf;
+    var okQ = !q || (s.name+' '+s.dom+' '+s.niche).toLowerCase().indexOf(q) > -1;
+    return okN && okQ;
+  });
+  rows.sort(function(a,b){
+    if(sort==='da-desc') return b.da-a.da;
+    if(sort==='da-asc') return a.da-b.da;
+    if(sort==='price-asc') return a.price-b.price;
+    if(sort==='price-desc') return b.price-a.price;
+    if(sort==='traffic-desc') return trafficNum(b.traffic)-trafficNum(a.traffic);
+    return 0;
+  });
+  document.getElementById('noResults').style.display = rows.length ? 'none' : 'block';
+  listEl.innerHTML = rows.map(function(s){
+    var inCart = cart.indexOf(s.dom) > -1;
+    return '<div class="site-row">'
+      + '<div><h3>'+s.name+'</h3><span class="dom">'+s.dom+'</span><br><span class="niche-pill">'+s.niche+'</span> <span class="niche-pill" style="background:var(--gold-soft);color:var(--gold)">SAMPLE</span></div>'
+      + '<div class="metric"><b>'+s.da+'</b><span>DA</span></div>'
+      + '<div class="metric"><b>'+s.dr+'</b><span>DR</span></div>'
+      + '<div class="metric"><b>'+s.traffic+'</b><span>Traffic / mo</span></div>'
+      + '<div class="metric"><b>$'+s.price+'</b><span>Per Post</span></div>'
+      + '<button type="button" class="add-btn'+(inCart?' added':'')+'" data-dom="'+s.dom+'">'+(inCart?'✓ Added':'＋ Add Karo')+'</button>'
+      + '</div>';
+  }).join('');
+  var btns = listEl.querySelectorAll('.add-btn');
+  for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ toggleCart(this.getAttribute('data-dom')); }); }
+  updateCart();
+}
+function toggleCart(dom){
+  var i = cart.indexOf(dom);
+  if(i>-1){ cart.splice(i,1); } else { cart.push(dom); }
+  renderSites();
+}
+function cartSites(){ return SITES.filter(function(s){ return cart.indexOf(s.dom)>-1; }); }
+function cartTotal(){ return cartSites().reduce(function(t,s){ return t+s.price; },0); }
+function updateCart(){
+  var bar = document.getElementById('cartBar');
+  document.getElementById('cartCount').textContent = cart.length + (cart.length===1?' site':' sites');
+  document.getElementById('cartTotal').textContent = '$' + cartTotal();
+  bar.className = 'cartbar' + (cart.length ? ' show' : '');
+}
+function copyText(text, toastId, msg){
+  var done = function(){
+    var t = document.getElementById(toastId);
+    t.textContent = msg; t.className = 'toast show';
+    setTimeout(function(){ t.className='toast'; }, 6000);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+document.getElementById('siteSearch').addEventListener('input', renderSites);
+document.getElementById('nicheFilter').addEventListener('change', renderSites);
+document.getElementById('sortBy').addEventListener('change', renderSites);
+document.getElementById('clearCartBtn').addEventListener('click', function(){ cart = []; renderSites(); });
+var CONTACT_EMAIL = 'youngaura653@gmail.com';
+function openMail(subject, body){
+  var a = document.createElement('a');
+  a.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+document.getElementById('copyOrderBtn').addEventListener('click', function(){
+  var lines = ['GUEST POST ORDER — Extend Business','------------------------------'];
+  cartSites().forEach(function(s,i){ lines.push((i+1)+'. '+s.name+' ('+s.dom+') — '+s.niche+' — DA '+s.da+' — $'+s.price); });
+  lines.push('------------------------------');
+  lines.push('Total: $' + cartTotal());
+  lines.push('Meri website: ');
+  lines.push('Keywords: ');
+  var body = lines.join('\n');
+  copyText(body, 'cartToast', '✅ Order tayyar hai — email app khul raha hai, recipient: youngaura653@gmail.com. Wahan bas Send dab dein. Order text copy bhi ho gaya hai.');
+  setTimeout(function(){ openMail('Guest Post Order — Extend Business', body); }, 400);
+});
+renderSites();
+
+/* Calculator */
+function calc(){
+  var n = parseInt(document.getElementById('calcPosts').value,10);
+  var rate = parseInt(document.getElementById('calcDA').value,10);
+  document.getElementById('calcPostsVal').textContent = n;
+  var total = n * rate;
+  var note = '10+ posts par 10% package discount lagta hai';
+  if(n >= 10){ total = Math.round(total * 0.9); note = '10% package discount lag gaya ✓'; }
+  document.getElementById('calcTotal').textContent = '$' + total.toLocaleString();
+  document.getElementById('calcNote').textContent = note;
+}
+document.getElementById('calcPosts').addEventListener('input', calc);
+document.getElementById('calcDA').addEventListener('change', calc);
+calc();
+
+/* Lead form */
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var url = document.getElementById('leadUrl').value;
+  var em = document.getElementById('leadEmail').value;
+  var text = 'FREE SITES LIST REQUEST — Extend Business\nWebsite: ' + url + '\nEmail: ' + em + '\nMujhe meri niche ki 5 best guest post sites ki list aur rates bhej dein.';
+  copyText(text, 'leadToast', '✅ Request tayyar hai — email app khul raha hai, recipient: youngaura653@gmail.com. Bas Send dab dein.');
+  setTimeout(function(){ openMail('Free Sites List Request — Extend Business', text); }, 400);
+});
+
+/* Order form */
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var lines = [
+    'GUEST POST ORDER — Extend Business','------------------------------',
+    'Naam: ' + document.getElementById('fName').value,
+    'Email: ' + document.getElementById('fEmail').value,
+    'Website: ' + document.getElementById('fSite').value,
+    'Package: ' + document.getElementById('fPkg').value,
+    'Message: ' + (document.getElementById('fMsg').value || '—')
+  ];
+  if(cart.length){ lines.push('------------------------------'); lines.push('Cart se selected sites:');
+    cartSites().forEach(function(s,i){ lines.push((i+1)+'. '+s.dom+' — DA '+s.da+' — $'+s.price); });
+    lines.push('Cart Total: $' + cartTotal());
+  }
+  var body = lines.join('\n');
+  copyText(body, 'orderToast', '✅ Order tayyar hai — email app khul raha hai, recipient: youngaura653@gmail.com. Wahan bas Send dab dein, notification isi Gmail par aayegi.');
+  setTimeout(function(){ openMail('Guest Post Order — Extend Business', body); }, 400);
+});
+</script>
+</body>
+</html>
