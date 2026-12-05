@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Reverse Image / Video Checker</title>
+<style>
+:root{
+  --bg:#f4f6f3; --card:#ffffff; --card2:#eef3ee; --text:#17211a; --muted:#5a6b5f;
+  --line:#d7e0d8; --accent:#0f766e; --accent2:#115e59; --accent-soft:#ccfbf1;
+  --warn-bg:#fff7e6; --warn-line:#f0d48a; --warn-text:#6b4e00;
+  --ok-bg:#e6f7ec; --ok-line:#8fd0a3; --ok-text:#14532d;
+  --no-bg:#fdecec; --no-line:#f0a3a3; --no-text:#7f1d1d;
+  --btn-text:#ffffff; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101613; --card:#1a221d; --card2:#222c26; --text:#e8efe9; --muted:#a7b8ac;
+    --line:#334239; --accent:#2dd4bf; --accent2:#5eead4; --accent-soft:#134e4a;
+    --warn-bg:#2e270f; --warn-line:#8a6d1f; --warn-text:#fde68a;
+    --ok-bg:#12291a; --ok-line:#2f6b42; --ok-text:#bbf7d0;
+    --no-bg:#2d1414; --no-line:#7f2d2d; --no-text:#fecaca;
+    --btn-text:#06201c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:28px;line-height:1.3;margin:6px 0 8px;font-family:Georgia,"Times New Roman",serif;font-weight:700}
+h2{font-size:21px;line-height:1.35;margin:0 0 10px}
+h3{font-size:17px;margin:16px 0 6px}
+p{margin:8px 0}
+.sub{color:var(--muted);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+.step-no{display:inline-block;background:var(--accent);color:var(--btn-text);font-weight:700;border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+.drop{border:2px dashed var(--accent);border-radius:var(--radius);background:var(--card2);padding:22px 14px;text-align:center;cursor:pointer}
+.drop.drag{background:var(--accent-soft)}
+.drop p{margin:4px 0}
+.big-btn{display:block;width:100%;min-height:52px;padding:13px 16px;margin:10px 0;border:0;border-radius:12px;background:var(--accent);color:var(--btn-text);font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.big-btn:active{transform:scale(.99)}
+.btn2{background:var(--card2);color:var(--text);border:1.5px solid var(--line)}
+.btn-sm{min-height:48px;padding:10px 14px;font-size:15px}
+input[type=text],input[type=url]{width:100%;min-height:52px;padding:12px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+input[type=file]{width:100%;min-height:48px;padding:10px;font-size:15px}
+.preview{display:none;margin-top:14px;text-align:center}
+.preview img,.preview video{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);background:#000}
+.preview img{background:var(--card2)}
+.frames{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.frames figure{margin:0;width:calc(33.33% - 7px);min-width:96px}
+.frames img{width:100%;border-radius:10px;border:2px solid var(--line);cursor:pointer;display:block}
+.frames img.sel{border-color:var(--accent);outline:2px solid var(--accent)}
+.frames figcaption{font-size:13px;color:var(--muted);text-align:center;padding:4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.frames figure{width:calc(50% - 5px)}}
+.eng{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card2)}
+.eng h3{margin-top:0}
+.eng p{font-size:14.5px;color:var(--muted)}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);border-radius:12px;padding:13px 15px;margin:12px 0;font-size:15px}
+.okbox{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-text);border-radius:12px;padding:13px 15px;margin:12px 0}
+.nobox{background:var(--no-bg);border:1px solid var(--no-line);color:var(--no-text);border-radius:12px;padding:13px 15px;margin:12px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0}
+label.check{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;min-height:52px;background:var(--card)}
+label.check input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--accent)}
+label.check span{font-size:16px}
+label.check small{display:block;color:var(--muted);font-size:13.5px}
+#summary{font-size:19px;font-weight:700;text-align:center;padding:16px;border-radius:12px;display:none}
+.status{font-size:14px;color:var(--muted);text-align:center;min-height:22px}
+.kbd{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:14px}
+a{color:var(--accent2)}
+@media (prefers-color-scheme: dark){a{color:var(--accent2)}}
+.small{font-size:14px;color:var(--muted)}
+strong{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Photo / Video Check Karo — Kahin Aur To Nahi?</h1>
+<p class="sub">Ek photo ya video do, phir neeche diye tareeqon se check karo ke aisi hi photo ya video YouTube, Facebook, Instagram, TikTok ya Google par pehle se hai ya nahi.</p>
+
+<div class="note"><strong>Pehle ye samajh lo:</strong> Koi bhi tool 100% guarantee nahi de sakta. Agar neeche kuch <strong>nahi milta</strong>, is ka matlab sirf ye hai ke <strong>public aur Google me index hui cheezon me nahi mila</strong> — ye saboot nahi hai ke wo kahin aur hai hi nahi. Wajah Step 5 me di hai.</div>
+
+<!-- STEP 1 IMAGE -->
+<section class="card">
+<span class="step-no">STEP 1</span>
+<h2>Photo Do</h2>
+<div class="drop" id="dropImg" role="button" tabindex="0" aria-label="Photo upload karo">
+<p style="font-size:19px"><strong>Photo yahan chhoro, ya tap karke chuno</strong></p>
+<p class="small">JPG, PNG, WebP — jo photo check karni hai wo wali</p>
+</div>
+<input type="file" id="fileImg" accept="image/*" hidden>
+<div class="preview" id="prevImgWrap"><img id="prevImg" alt="Tumhari di hui photo ka preview"><p class="small" id="imgName"></p></div>
+
+<h3>Ya photo ka link (URL) paste karo</h3>
+<p class="small">Agar photo pehle se kisi website par hai, to us ka link yahan daalo. Link wali photo par saare search button seedha kaam karte hain.</p>
+<input type="url" id="urlInput" placeholder="https://example.com/photo.jpg" inputmode="url">
+<button class="big-btn btn2" id="btnLoadUrl" type="button">Link Wali Photo Lagao</button>
+<p class="status" id="urlStatus"></p>
+</section>
+
+<!-- STEP 2 VIDEO -->
+<section class="card">
+<span class="step-no">STEP 2 — SIRF VIDEO KE LIYE</span>
+<h2>Video Do, Phir Us Ke Frame Nikalo</h2>
+<p>Search engine video ko video ki tarah search <strong>nahi</strong> karte. Video ka sirf <strong>frame (ek tasveer)</strong> nikal kar check hota hai. Is liye ek frame par mat ruko — <strong>3 alag frames</strong> check karo: shuru, darmiyan aur aakhir wala.</p>
+<div class="drop" id="dropVid" role="button" tabindex="0" aria-label="Video upload karo">
+<p style="font-size:19px"><strong>Video yahan chhoro, ya tap karke chuno</strong></p>
+<p class="small">MP4, WebM — jo video check karni hai wo wali</p>
+</div>
+<input type="file" id="fileVid" accept="video/*" hidden>
+<div class="preview" id="prevVidWrap">
+<video id="prevVid" controls playsinline></video>
+<div class="grid2">
+<button class="big-btn btn-sm" id="btnFrameNow" type="button">Abhi Wala Frame Nikalo</button>
+<button class="big-btn btn-sm" id="btnFrames3" type="button">3 Frames Auto Nikalo (Shuru / Darmiyan / Aakhir)</button>
+</div>
+<p class="small">Frame par tap karo to wo Step 3 wali search ke liye select ho jayega. Frame ko mobile / laptop me save karne ke liye us ke neeche wala Download button dabao.</p>
+<div class="frames" id="framesWrap"></div>
+</div>
+<canvas id="canvas" hidden></canvas>
+</section>
+
+<!-- STEP 3 SEARCH -->
+<section class="card">
+<span class="step-no">STEP 3</span>
+<h2>Ab Search Karo — Chaaron Jagah, Ek Ek Karke</h2>
+<p>Sirf ek jagah check karke mat chhoro. <strong>Yandex + TinEye + Google Lens + Bing</strong> — chaaron par check karo aur result mila kar dekho. Yandex aksar chehre wali aur thodi edit hui photo par baaki se behtar result deta hai.</p>
+<p class="status" id="searchStatus">Pehle Step 1 me photo do, ya Step 2 me frame select karo.</p>
+
+<div class="grid2">
+<div class="eng">
+<h3>1. Yandex Images</h3>
+<p>Chehre, edit / filter hui photo ke liye aksar sab se behtar.</p>
+<button class="big-btn btn-sm" data-search="yandex" type="button">Yandex Par Check Karo</button>
+</div>
+<div class="eng">
+<h3>2. Google Lens</h3>
+<p>Milti julti photo aur wo page jahan photo lagi hai.</p>
+<button class="big-btn btn-sm" data-search="lens" type="button">Google Lens Par Check Karo</button>
+</div>
+<div class="eng">
+<h3>3. TinEye</h3>
+<p>Photo sab se pehle kahan aur kab aayi — purani copy pakarne ke liye.</p>
+<button class="big-btn btn-sm" data-search="tineye" type="button">TinEye Par Check Karo</button>
+</div>
+<div class="eng">
+<h3>4. Bing Visual Search</h3>
+<p>Google se alag result aata hai, is liye ye bhi lazmi check karo.</p>
+<button class="big-btn btn-sm" data-search="bing" type="button">Bing Par Check Karo</button>
+</div>
+</div>
+
+<div class="note" id="fileSteps"><strong>Agar photo file se di hai (link nahi):</strong> Button dabane par search wali site khul jayegi. Wahan: <strong>1)</strong> camera / upload wala nishan dabao, <strong>2)</strong> apni photo ya download kiya hua frame select karo, <strong>3)</strong> result ka wait karo. Google Lens par file ko page par drag karke bhi chhor sakte ho.</div>
+</section>
+
+<!-- STEP 4 CAPTION -->
+<section class="card">
+<span class="step-no">STEP 4</span>
+<h2>Caption / Title / Watermark Se Bhi Dhundo</h2>
+<p>Sirf photo se search kaafi nahi. Video ya post par jo <strong>caption, title, ya photo par likha text / watermark</strong> hai, wo bilkul waisa hi likh kar har app ke <strong>andar wali search</strong> me bhi dhundo. Aksar copy wali post photo se nahi, caption se pakri jati hai.</p>
+<input type="text" id="capInput" placeholder="Caption, title ya watermark wala text yahan likho">
+<div class="grid2">
+<button class="big-btn btn-sm" data-cap="youtube" type="button">YouTube Me Dhundo</button>
+<button class="big-btn btn-sm" data-cap="tiktok" type="button">TikTok Me Dhundo</button>
+<button class="big-btn btn-sm" data-cap="facebook" type="button">Facebook Me Dhundo</button>
+<button class="big-btn btn-sm" data-cap="googleig" type="button">Google Se Instagram Dhundo</button>
+</div>
+<p class="small">Instagram ki apni search aksar caption nahi pakarti, is liye upar wala button Google me <span class="kbd">site:instagram.com</span> ke saath dhundta hai — ye tareeqa zyada kaam karta hai. Facebook aur Instagram app me ja kar bhi wahi text search bar me lazmi daalo.</p>
+</section>
+
+<!-- PLATFORM CHECKLIST -->
+<section class="card">
+<h2>Har Platform Par Kya Check Karna Hai</h2>
+<label class="check"><input type="checkbox" class="plat"><span><strong>YouTube</strong><small>Caption / title wale alfaz, aur video ke 3 frames se Lens search. Thumbnail aksar wahi hota hai jo video ke frame se milta hai.</small></span></label>
+<label class="check"><input type="checkbox" class="plat"><span><strong>Facebook</strong><small>App ke search bar me caption aur watermark text dhundo. Band group aur private profile wali post search me nahi aati.</small></span></label>
+<label class="check"><input type="checkbox" class="plat"><span><strong>Instagram</strong><small>App me caption / hashtag dhundo, aur Google me site:instagram.com ke saath bhi. Private account ki post kahin nahi dikhegi.</small></span></label>
+<label class="check"><input type="checkbox" class="plat"><span><strong>TikTok</strong><small>App ki search me title aur watermark text dhundo. TikTok ki video Google me bohat kam index hoti hai, is liye app ke andar search lazmi hai.</small></span></label>
+<label class="check"><input type="checkbox" class="plat"><span><strong>Google</strong><small>Photo ke saath wo alfaz bhi likh kar dhundo jo photo me nazar aate hain — jagah ka naam, dukaan ka board, number plate waghera.</small></span></label>
+</section>
+
+<!-- STEP 5 WHY MISS -->
+<section class="card">
+<span class="step-no">STEP 5</span>
+<h2>Lens / Bing / TinEye Aksar Kyun Miss Kar Dete Hain?</h2>
+<ul>
+<li><strong>Private post index nahi hoti:</strong> Facebook, Instagram aur TikTok ke private account, band group aur sirf followers ko dikhne wali post Google ke paas hoti hi nahi — to search me kahan se aayegi.</li>
+<li><strong>Crop / edit / filter:</strong> Photo crop ho, us par filter lage, text ya sticker lag jaye, ya size badal jaye to asal photo se match kamzor ho jata hai. Hamesha <strong>asal, bina crop wali photo</strong> se check karo.</li>
+<li><strong>Bohat nayi upload:</strong> Jo photo ya video abhi kuch ghante / din pehle lagi hai, wo abhi index nahi hui hoti. 3–4 din baad dobara check karo.</li>
+<li><strong>Video as video search nahi hoti:</strong> Sirf frame check hota hai. Ek frame miss ho jaye to dusra frame mil sakta hai — is liye 3 frames wala tareeqa rakha hai.</li>
+<li><strong>Delete ho chuki post:</strong> Jo cheez delete ho gayi, wo ab search me nahi milegi, chahe pehle lagi bhi ho.</li>
+</ul>
+<div class="okbox"><strong>Behtar tareeqa, mukhtasar:</strong> Asal uncropped photo lo → video ho to 3 frames lo → Yandex, TinEye, Lens, Bing chaaron par check karo → phir caption / watermark text se har app ke andar bhi dhundo → tab ja kar neeche result likho.</div>
+</section>
+
+<!-- RESULT LOG -->
+<section class="card">
+<span class="step-no">STEP 6</span>
+<h2>Result Likho — Kahan Mili?</h2>
+<p>Jahan jahan milti julti photo ya video mili, wahan tick lagao:</p>
+<div id="logList">
+<label class="check"><input type="checkbox" class="found" value="Google"><span>Google / Lens par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="Bing"><span>Bing par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="TinEye"><span>TinEye par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="Yandex"><span>Yandex par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="YouTube"><span>YouTube par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="Facebook"><span>Facebook par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="Instagram"><span>Instagram par mili</span></label>
+<label class="check"><input type="checkbox" class="found" value="TikTok"><span>TikTok par mili</span></label>
+<label class="check"><input type="checkbox" id="foundNone" value="none"><span><strong>Kahin nahi mili</strong></span></label>
+</div>
+<div id="summary"></div>
+<p class="small" id="summaryDetail"></p>
+</section>
+
+<!-- PRIVACY + LIMITS -->
+<section class="card">
+<h2>Privacy Wali Baat</h2>
+<p>Tumhari photo aur video <strong>is page ke andar, tumhare browser me hi</strong> khulti hai — is page ke paas koi server nahi hai, photo yahan kahin upload nahi hoti aur save bhi nahi hoti. Lekin jab tum Step 3 me Lens, TinEye, Yandex ya Bing ka button dabate ho, to photo <strong>un ki site par jati hai</strong> aur un ke rule ke hisab se process hoti hai. Kisi ki private photo ho to ye baat pehle soch lo.</p>
+<h2>Saaf Had — Ye Tool Kya Nahi Kar Sakta</h2>
+<ul>
+<li>Koi tool ye 100% nahi keh sakta ke photo poori internet par kahin nahi hai.</li>
+<li>Private profile, band group, delete ki hui post aur bohat nayi upload — ye is check me nahi aa sakti.</li>
+<li>Ye tool photo dekh kar <strong>kisi insan ko pehchanta nahi</strong> aur ye nahi batata ke photo me kon hai.</li>
+<li>Result ka matlab sirf itna hai: jo public hai aur index hua hai, us me mila ya nahi mila.</li>
+</ul>
+<button class="big-btn btn2" id="btnReset" type="button">Sab Saaf Karke Dobara Shuru Karo</button>
+</section>
+
+</div>
+<script>
+var imageURL = "";        // link wali photo
+var hasFileImage = false; // file / frame wali photo
+var frameCount = 0;
+
+function setSearchStatus(msg){ document.getElementById('searchStatus').textContent = msg; }
+function markReady(msg){ hasFileImage = true; setSearchStatus(msg); }
+
+function openSearch(kind){
+  var enc = imageURL ? encodeURIComponent(imageURL) : "";
+  var url = "";
+  if(kind === "lens"){ url = imageURL ? ("https://lens.google.com/uploadbyurl?url=" + enc) : "https://lens.google.com/"; }
+  if(kind === "yandex"){ url = imageURL ? ("https://yandex.com/images/search?rpt=imageview&url=" + enc) : "https://yandex.com/images/search?rpt=imageview"; }
+  if(kind === "tineye"){ url = imageURL ? ("https://tineye.com/search?url=" + enc) : "https://tineye.com/"; }
+  if(kind === "bing"){ url = imageURL ? ("https://www.bing.com/images/searchbyimage?imgurl=" + enc + "&cbir=sbi") : "https://www.bing.com/images/searchbyimage/upload"; }
+  if(!imageURL && !hasFileImage){
+    setSearchStatus("Pehle Step 1 me photo do, ya Step 2 me video ka frame select karo — phir ye button dabao.");
+  } else if(!imageURL){
+    setSearchStatus("Site khul gayi hai. Wahan upload / camera wala button dabao aur apni photo ya download kiya hua frame select karo.");
+  }
+  window.open(url, "_blank");
+}
+var btns = document.querySelectorAll("[data-search]");
+for(var i=0;i<btns.length;i++){ btns[i].addEventListener("click", function(){ openSearch(this.getAttribute("data-search")); }); }
+
+/* ---- Photo upload ---- */
+var fileImg = document.getElementById('fileImg');
+var dropImg = document.getElementById('dropImg');
+dropImg.addEventListener("click", function(){ fileImg.click(); });
+dropImg.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileImg.click(); } });
+dropImg.addEventListener("dragover", function(e){ e.preventDefault(); dropImg.classList.add("drag"); });
+dropImg.addEventListener("dragleave", function(){ dropImg.classList.remove("drag"); });
+dropImg.addEventListener("drop", function(e){ e.preventDefault(); dropImg.classList.remove("drag"); if(e.dataTransfer.files.length){ loadImageFile(e.dataTransfer.files[0]); } });
+fileImg.addEventListener("change", function(){ if(fileImg.files.length){ loadImageFile(fileImg.files[0]); } });
+
+function loadImageFile(f){
+  if(!f.type || f.type.indexOf("image") !== 0){ document.getElementById('imgName').textContent = "Ye photo wali file nahi hai."; return; }
+  var r = new FileReader();
+  r.onload = function(){
+    var img = document.getElementById('prevImg');
+    img.src = r.result;
+    document.getElementById('prevImgWrap').style.display = "block";
+    document.getElementById('imgName').textContent = f.name + " — ye photo ab file wali hai, search button par site khulegi, wahan ye photo upload karni hogi.";
+    imageURL = "";
+    markReady("Photo lag gayi. Ab Step 3 me chaaron search button ek ek karke dabao, aur khulne wali site par yehi photo upload karo.");
+  };
+  r.readAsDataURL(f);
+}
+
+/* ---- URL photo ---- */
+document.getElementById('btnLoadUrl').addEventListener("click", function(){
+  var v = document.getElementById('urlInput').value.trim();
+  var st = document.getElementById('urlStatus');
+  if(!v){ st.textContent = "Pehle link paste karo."; return; }
+  imageURL = v; hasFileImage = false;
+  var img = document.getElementById('prevImg');
+  img.src = v;
+  document.getElementById('prevImgWrap').style.display = "block";
+  document.getElementById('imgName').textContent = "Link wali photo — ab Step 3 ke button seedha isi photo ko search karenge.";
+  st.textContent = "Link lag gaya. Agar neeche photo nazar na aaye to ho sakta hai wo site photo ko bahar dikhane na de — aisi surat me photo download karke Step 1 se file do.";
+  setSearchStatus("Link wali photo tayyar hai. Ab Step 3 ke chaaron button dabao — photo khud search ho jayegi.");
+});
+
+/* ---- Video + frames ---- */
+var fileVid = document.getElementById('fileVid');
+var dropVid = document.getElementById('dropVid');
+var vid = document.getElementById('prevVid');
+dropVid.addEventListener("click", function(){ fileVid.click(); });
+dropVid.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileVid.click(); } });
+dropVid.addEventListener("dragover", function(e){ e.preventDefault(); dropVid.classList.add("drag"); });
+dropVid.addEventListener("dragleave", function(){ dropVid.classList.remove("drag"); });
+dropVid.addEventListener("drop", function(e){ e.preventDefault(); dropVid.classList.remove("drag"); if(e.dataTransfer.files.length){ loadVideoFile(e.dataTransfer.files[0]); } });
+fileVid.addEventListener("change", function(){ if(fileVid.files.length){ loadVideoFile(fileVid.files[0]); } });
+
+function loadVideoFile(f){
+  vid.src = URL.createObjectURL(f);
+  document.getElementById('prevVidWrap').style.display = "block";
+  document.getElementById('framesWrap').innerHTML = "";
+  frameCount = 0;
+  setSearchStatus("Video lag gayi. Ab neeche se frame nikalo — behtar hai 3 Frames wala button dabao.");
+}
+
+function captureFrame(label){
+  if(!vid.videoWidth){ return null; }
+  var c = document.getElementById('canvas');
+  c.width = vid.videoWidth; c.height = vid.videoHeight;
+  c.getContext('2d').drawImage(vid, 0, 0);
+  var data = c.toDataURL('image/jpeg', 0.92);
+  frameCount++;
+  var fig = document.createElement('figure');
+  var im = document.createElement('img');
+  im.src = data; im.alt = label + " frame";
+  im.addEventListener("click", function(){ selectFrame(im, data, label); });
+  var cap = document.createElement('figcaption'); cap.textContent = label;
+  var dl = document.createElement('a');
+  dl.href = data; dl.download = "frame-" + frameCount + ".jpg"; dl.textContent = "Download karo";
+  dl.className = "big-btn btn2 btn-sm"; dl.style.fontSize = "13px"; dl.style.minHeight = "40px"; dl.style.padding = "8px";
+  fig.appendChild(im); fig.appendChild(cap); fig.appendChild(dl);
+  document.getElementById('framesWrap').appendChild(fig);
+  selectFrame(im, data, label);
+  return data;
+}
+function selectFrame(im, data, label){
+  var all = document.querySelectorAll('#framesWrap img');
+  for(var j=0;j<all.length;j++){ all[j].classList.remove("sel"); }
+  im.classList.add("sel");
+  var img = document.getElementById('prevImg');
+  img.src = data;
+  document.getElementById('prevImgWrap').style.display = "block";
+  document.getElementById('imgName').textContent = label + " select hai — pehle is frame ko Download karo, phir Step 3 ki site par yehi frame upload karo.";
+  imageURL = "";
+  markReady(label + " select ho gaya. Is frame ko download karo, phir Step 3 ke chaaron button se ek ek karke check karo. Phir dusra frame select karke dobara check karo.");
+}
+document.getElementById('btnFrameNow').addEventListener("click", function(){ captureFrame("Abhi wala frame (" + Math.round(vid.currentTime) + " sec)"); });
+
+document.getElementById('btnFrames3').addEventListener("click", function(){
+  if(!isFinite(vid.duration) || !vid.duration){ setSearchStatus("Video abhi poori load nahi hui, ek second ruko aur dobara dabao."); return; }
+  var wasPaused = vid.paused; vid.pause();
+  var times = [Math.max(0.1, vid.duration * 0.08), vid.duration * 0.5, Math.max(0.2, vid.duration * 0.92)];
+  var labels = ["Shuru wala frame", "Darmiyan wala frame", "Aakhir wala frame"];
+  var idx = 0;
+  function next(){
+    if(idx >= times.length){ if(!wasPaused){ vid.play(); } return; }
+    var t = times[idx], lab = labels[idx]; idx++;
+    function onSeek(){ vid.removeEventListener("seeked", onSeek); captureFrame(lab); next(); }
+    vid.addEventListener("seeked", onSeek);
+    vid.currentTime = t;
+  }
+  next();
+});
+
+/* ---- Caption search ---- */
+var capBtns = document.querySelectorAll("[data-cap]");
+for(var k=0;k<capBtns.length;k++){ capBtns[k].addEventListener("click", function(){
+  var t = document.getElementById('capInput').value.trim();
+  if(!t){ document.getElementById('capInput').focus(); document.getElementById('capInput').placeholder = "Pehle yahan caption / title likho, phir button dabao"; return; }
+  var q = encodeURIComponent(t), kind = this.getAttribute("data-cap"), u = "";
+  if(kind === "youtube"){ u = "https://www.youtube.com/results?search_query=" + q; }
+  if(kind === "tiktok"){ u = "https://www.tiktok.com/search?q=" + q; }
+  if(kind === "facebook"){ u = "https://www.facebook.com/search/top?q=" + q; }
+  if(kind === "googleig"){ u = "https://www.google.com/search?q=" + encodeURIComponent('site:instagram.com "' + t + '"'); }
+  window.open(u, "_blank");
+}); }
+
+/* ---- Result log ---- */
+var foundBoxes = document.querySelectorAll(".found");
+var noneBox = document.getElementById('foundNone');
+function updateSummary(){
+  var got = [];
+  for(var m=0;m<foundBoxes.length;m++){ if(foundBoxes[m].checked){ got.push(foundBoxes[m].value); } }
+  var box = document.getElementById('summary'), det = document.getElementById('summaryDetail');
+  if(got.length){
+    box.style.display = "block"; box.className = ""; box.id = "summary";
+    box.style.background = "var(--ok-bg)"; box.style.color = "var(--ok-text)"; box.style.border = "1px solid var(--ok-line)";
+    box.textContent = "Mil Gayi — " + got.join(", ") + " par";
+    det.textContent = "Jahan mili hai, wahan ki post ka link apne paas save kar lo. Date aur account ka naam bhi note kar lo, baad me saboot ke kaam aayega.";
+  } else if(noneBox.checked){
+    box.style.display = "block";
+    box.style.background = "var(--no-bg)"; box.style.color = "var(--no-text)"; box.style.border = "1px solid var(--no-line)";
+    box.textContent = "Public Me Nahi Mili";
+    det.textContent = "Is ka matlab sirf ye hai ke public aur index hui jagah par nahi mili. Private account, band group, bohat nayi ya delete ki hui post is check me aa hi nahi sakti — is liye ye kehna ghalat hoga ke wo kahin hai hi nahi. 3–4 din baad ek dafa phir check kar lo.";
+  } else {
+    box.style.display = "none"; det.textContent = "";
+  }
+}
+for(var n=0;n<foundBoxes.length;n++){ foundBoxes[n].addEventListener("change", function(){ if(this.checked){ noneBox.checked = false; } updateSummary(); }); }
+noneBox.addEventListener("change", function(){ if(noneBox.checked){ for(var p=0;p<foundBoxes.length;p++){ foundBoxes[p].checked = false; } } updateSummary(); });
+
+/* ---- Reset ---- */
+document.getElementById('btnReset').addEventListener("click", function(){
+  imageURL = ""; hasFileImage = false; frameCount = 0;
+  document.getElementById('urlInput').value = ""; document.getElementById('capInput').value = "";
+  document.getElementById('prevImgWrap').style.display = "none"; document.getElementById('prevVidWrap').style.display = "none";
+  document.getElementById('framesWrap').innerHTML = ""; document.getElementById('urlStatus').textContent = "";
+  var all = document.querySelectorAll("input[type=checkbox]"); for(var q2=0;q2<all.length;q2++){ all[q2].checked = false; }
+  updateSummary(); setSearchStatus("Pehle Step 1 me photo do, ya Step 2 me frame select karo.");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
